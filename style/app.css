@@ -1,0 +1,97 @@
+* {
+    box-sizing: border-box;
+    margin: 0 ;
+}
+
+body {
+    font-family: 'Arial', 'Quicksand', sans-sarief;
+    color: #8E1616;
+
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 30px;
+    background-color: #8E1616;
+    color: #ffff;
+}
+
+ul{
+    display: flex;
+    align-items: center;
+
+    gap: 4rem;
+}
+
+li{
+    list-style: none;
+}
+
+img{
+    height: 20%;
+    width: 20%;
+    border-radius: 10px;
+}
+
+a{
+    text-decoration: none;
+    color: #ffff;
+}
+
+p{
+    text-align: justify;
+}
+
+.home{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    height: 90vh;
+    padding: 65px;
+    margin: 30px;
+}
+
+.jumbotron1{
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.jumbotron1 h1{
+    font-size: 5rem;
+}
+
+.jumbotron1 p {
+    width: 500px;
+}
+
+article{
+    display: flex;
+    flex-direction: column;
+
+    margin: 2rem;
+    width: 150vh;
+    border-style: solid;
+    border-radius: 10px;
+}
+
+section{
+    display: flex;
+    justify-content: space-around;
+
+    padding: 1rem;
+}
+
+section p{
+    width: 38%;
+    padding: 20px;
+}
+
+
+
