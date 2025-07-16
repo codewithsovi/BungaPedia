@@ -3,7 +3,7 @@
     margin: 0 ;
 }
 
-body {
+html, body {
     font-family: 'Arial', 'Quicksand', sans-sarief;
     color: #8E1616;
 
@@ -11,6 +11,11 @@ body {
     padding: 0;
 }
 
+header{
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
 nav {
     display: flex;
     justify-content: space-between;
@@ -53,9 +58,9 @@ p{
     justify-content: space-between;
     align-items: center;
 
-    height: 90vh;
-    padding: 65px;
-    margin: 30px;
+    height: 80vh;
+    padding: 60px;
+    margin: 40px;
 }
 
 .jumbotron1{
@@ -76,7 +81,7 @@ article{
     display: flex;
     flex-direction: column;
 
-    margin: 2rem;
+    margin: 3rem;
     width: 150vh;
     border-style: solid;
     border-radius: 10px;
@@ -111,14 +116,37 @@ section p{
     align-items: center;
 }
 
-.aside-content{
+.aside-content {
     border: 2px solid #8E1616;
-    border-radius: 5px;
+    border-radius: 10px;
     background-color: #8E1616;
-    color: #ffff;
+    color: #ffffff;
 
-    height: 600px;
+    padding: 20px; 
+    margin-left: 2rem; 
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
 }
+
+.aside-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 1rem auto;
+    border-radius: 10px;
+}
+
+.aside-content h2 {
+    margin-bottom: 1rem;
+}
+
+.aside-content p {
+    text-align: justify;
+    text-indent: 1.5rem;
+    line-height: 1.6;
+}
+
 
 footer{
     display: flex;
@@ -133,5 +161,5 @@ footer{
 
 footer p{
     text-align: center;
-   margin: auto;
+    margin: auto;
 }

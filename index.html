@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="Website berisi informasi Flora Nusantara">
     <title>Bunga Pedia</title>
 
     <link rel="stylesheet" href="style/app.css">
@@ -15,24 +15,27 @@
 </head>
 
 <body>
-    <nav>
-        <div class="name">BungaPedia</div>
-        <ul>
-            <li><a href="#home content">Home</a></li>
-            <li>
-                <select name="menu" id="menu">
-                    <option value="">Search</option>
-                    <option value="sumatra">Sumatra</option>
-                    <option value="jawa">Jawa</option>
-                    <option value="kalimantan">Kalimantan</option>
-                    <option value="sulawesi">Sulawesi</option>
-                    <option value="nusa_tenggara">Nusa Tenggara</option>
-                    <option value="maluku_papua">Maluku dan Papua</option>
-                    <option value="bali_kepulauan">Bali dan Kepulauan</option>
-                </select>
-            </li>
-        </ul>
-    </nav>
+    <header>
+        <nav>
+            <div class="name">BungaPedia</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li>
+
+                    <select name="menu" id="menu">
+                        <option value="sumatra">Sumatra</option>
+                        <option value="jawa">Jawa</option>
+                        <option value="kalimantan">Kalimantan</option>
+                        <option value="sulawesi">Sulawesi</option>
+                        <option value="nusa_tenggara">Nusa Tenggara</option>
+                        <option value="maluku_papua">Maluku dan Papua</option>
+                        <option value="bali_kepulauan">Bali dan Kepulauan</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
     <main>
         <div class="content-wrapper">
             <div class="main-section">
@@ -322,8 +325,7 @@
                             <p>
                                 <strong>Anggrek Bulan</strong> <em>(Phalaenopsis amabilis)</em> atau Puspa Pesona adalah
                                 salah satu bunga nasional
-                                Indonesia. Anggrek Bulan termasuk dalam tanaman anggrek monopodial yang menyukai sedikit
-                                cahaya
+                                Indonesia. Anggrek Bulan termasuk dalam tanaman anggrek monopodial yang menyukai sedikit cahaya
                                 matahari sebagai penunjang hidupnya. Daunnya berwarna hijau dengan bentuk memanjang.
                                 Akar-akarnya berwarna putih dan berbentuk bulat memanjang serta terasa berdaging.
                                 Bunganya
@@ -358,10 +360,10 @@
                 </div>
             </div>
             <aside class="aside-content">
-                <img src="image/peta_indoensia.jpeg" alt="peta_indoensia">
+                <img src="image/peta_indoensia.jpeg" alt="peta_indoensia" >
                 <h2>Fakta Indonesia</h2>
                 <p>
-                    Indonesia adalah negara dengan keanekaragaman hayati terbesar kedua di dunia dan terdapat sekitar 28.000 jenis tumbuhan berbunga di Indonesia
+                    Indonesia menempati peringkat kedua sebagai negara dengan keanekaragaman hayati terbesar di dunia. Dari seluruh jenis tumbuhan yang tumbuh di wilayah tropisnya, tercatat sekitar 28.000 spesies merupakan tumbuhan berbunga (angiospermae). Jumlah ini menunjukkan betapa kayanya flora Indonesia, menjadikan negeri ini sebagai laboratorium alami bagi penelitian botani, konservasi, dan pengembangan tanaman obat maupun hias.
                 </p>
             </aside>
         </div>
@@ -371,14 +373,33 @@
     </footer>
 
     <script>
-        document.getElementById("menu").addEventListener("change", function() {
+        function tampilkanKonten(id) {
             document.querySelectorAll(".content").forEach(div => div.style.display = "none");
-            let selected = this.value;
+
+            const elemen = document.getElementById(id);
+            if (elemen) {
+                
+                const displayType = id === "home" ? "flex" : "block";
+                elemen.style.display = displayType;
+                elemen.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        document.getElementById("menu").addEventListener("change", function () {
+            const selected = this.value;
             if (selected) {
-                document.getElementById(selected).style.display = "block";
+                tampilkanKonten(selected);
             }
         });
+
+        document.querySelector('a[href="#home"]').addEventListener("click", function (e) {
+            e.preventDefault();
+            tampilkanKonten("home");
+        });
     </script>
+
 </body>
 
 </html>
+
+
