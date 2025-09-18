@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="Website berisi informasi Flora Nusantara">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bunga Pedia</title>
 
     <link rel="stylesheet" href="style/app.css">
@@ -23,6 +23,7 @@
                 <li>
 
                     <select name="menu" id="menu">
+                        <option value="">Search</option>
                         <option value="sumatra">Sumatra</option>
                         <option value="jawa">Jawa</option>
                         <option value="kalimantan">Kalimantan</option>
@@ -40,7 +41,7 @@
         <div class="content-wrapper">
             <div class="main-section">
                 <div id="home" class="home content">
-                    <div class="jumbotron1">
+                    <div class="jumbotron">
                         <h1>Bunga Pedia <br>Nusantara</h1>
                         <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deserunt veritatis nam non autem
                             harum, laboriosam facilis ratione iure temporibus, eos aut tempora possimus, animi dolore ea
@@ -268,7 +269,7 @@
                             <h3>Bunga Cendana</h3>
                             <img src="image/cendana.jpg" alt="cendana">
                             <p>
-                                Cendana adalah pohon penghasil kayu cendana dan minyak cendana. Kayunya digunakan
+                                <strong>Cendana</strong> adalah pohon penghasil kayu cendana dan minyak cendana. Kayunya digunakan
                                 sebagai
                                 rempah-rempah, bahan dupa, aromaterapi, campuran parfum, serta sangkur keris (warangka).
                                 Kayu
@@ -328,8 +329,7 @@
                                 Indonesia. Anggrek Bulan termasuk dalam tanaman anggrek monopodial yang menyukai sedikit cahaya
                                 matahari sebagai penunjang hidupnya. Daunnya berwarna hijau dengan bentuk memanjang.
                                 Akar-akarnya berwarna putih dan berbentuk bulat memanjang serta terasa berdaging.
-                                Bunganya
-                                sedikit beraroma harum. Umumnya bunganya bewarna putih, berukuran sedang. Anggrek Bulan
+                                Bunganya sedikit beraroma harum. Umumnya bunganya bewarna putih, berukuran sedang. Anggrek Bulan
                                 memiliki
                                 waktu mekar yang cukup lama, serta dapat tumbuh hingga diameter 10 cm lebih. Anggrek
                                 bulan
@@ -361,7 +361,7 @@
             </div>
             <aside class="aside-content">
                 <img src="image/peta_indoensia.jpeg" alt="peta_indoensia" >
-                <h2>Fakta Indonesia</h2>
+                <h2>Fakta Unik</h2>
                 <p>
                     Indonesia menempati peringkat kedua sebagai negara dengan keanekaragaman hayati terbesar di dunia. Dari seluruh jenis tumbuhan yang tumbuh di wilayah tropisnya, tercatat sekitar 28.000 spesies merupakan tumbuhan berbunga (angiospermae). Jumlah ini menunjukkan betapa kayanya flora Indonesia, menjadikan negeri ini sebagai laboratorium alami bagi penelitian botani, konservasi, dan pengembangan tanaman obat maupun hias.
                 </p>
@@ -371,17 +371,26 @@
     <footer>
         <p>Jelajahi Pesona Flora Indonesia &#169; 2025, CodewithSovi</p>
     </footer>
-
+    
     <script>
         function tampilkanKonten(id) {
-            document.querySelectorAll(".content").forEach(div => div.style.display = "none");
+            const semuaKonten = document.querySelectorAll(".content");
 
-            const elemen = document.getElementById(id);
-            if (elemen) {
+            if (id === "home") {
+                semuaKonten.forEach(div => {
+                    div.style.display = div.id === "home" ? "flex" : "block";
+                });
+
+                document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+            } else {
                 
-                const displayType = id === "home" ? "flex" : "block";
-                elemen.style.display = displayType;
-                elemen.scrollIntoView({ behavior: "smooth" });
+                semuaKonten.forEach(div => div.style.display = "none");
+
+                const elemen = document.getElementById(id);
+                if (elemen) {
+                    elemen.style.display = "block";
+                    elemen.scrollIntoView({ behavior: "smooth" });
+                }
             }
         }
 
@@ -397,7 +406,6 @@
             tampilkanKonten("home");
         });
     </script>
-
 </body>
 
 </html>

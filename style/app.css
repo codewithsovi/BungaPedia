@@ -63,17 +63,17 @@ p{
     margin: 40px;
 }
 
-.jumbotron1{
+.jumbotron{
     display: flex;
     flex-direction: column;
     gap: 3rem;
 }
 
-.jumbotron1 h1{
+.jumbotron h1{
     font-size: 5rem;
 }
 
-.jumbotron1 p {
+.jumbotron p {
     width: 500px;
 }
 
@@ -82,7 +82,9 @@ article{
     flex-direction: column;
 
     margin: 3rem;
-    width: 150vh;
+    width: 100%;
+    max-width: 1000px;
+    margin: 3rem auto;
     border-style: solid;
     border-radius: 10px;
 }
@@ -163,3 +165,72 @@ footer p{
     text-align: center;
     margin: auto;
 }
+
+@media screen and (max-width: 600px) {
+    .home {
+        flex-direction: column;
+        padding: 20px;
+        margin: 20px;
+        height: auto;
+        gap: 2rem;
+    }
+
+    .jumbotron h1 {
+        font-size: 2.5rem;
+    }
+
+    .jumbotron p {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    section p {
+        width: 90%;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+    }
+
+    .aside-content {
+        width: 90%;
+        margin-left: 0;
+        margin-top: 2rem;
+    }
+
+    article {
+        width: 95%;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .home {
+        flex-direction: column;
+        height: auto;
+        gap: 2rem;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+    }
+
+    .aside-content {
+        width: 80%;
+        margin-left: 0;
+        margin-top: 2rem;
+    }
+
+    article {
+        width: 90%;
+    }
+}
+
